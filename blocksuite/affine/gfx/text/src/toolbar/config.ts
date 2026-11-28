@@ -39,25 +39,36 @@ const WORD_ART_LIST = WORD_ART_STYLES.map(value => ({
   >`,
 })) satisfies MenuItem<WordArtStyle>[];
 
-const wordArtAction = {
-  id: 'f.word-art',
-  content(ctx) {
-    const models = ctx.getSurfaceModelsByType(TextElementModel);
-    if (!models.length) return null;
+/** WordArt menu for any text-like model; `read` gets the model's current style. */
+export function createWordArtAction<
+  K extends abstract new (...args: any) => any,
+>(klass: K, read: (model: InstanceType<K>) => WordArtStyle | undefined) {
+  return {
+    id: 'f.word-art',
+    content(ctx) {
+      const models = ctx.getSurfaceModelsByType(klass);
+      if (!models.length) return null;
 
-    const current = getMostCommonValue(models, 'wordArt') ?? 'none';
+      const current =
+        getMostCommonValue(
+          models.map(m => ({ wordArt: read(m) ?? 'none' })),
+          'wordArt'
+        ) ?? 'none';
 
-    return renderMenu({
-      label: 'WordArt',
-      items: WORD_ART_LIST,
-      currentValue: current,
-      onPick: (wordArt: WordArtStyle) => {
-        const crud = ctx.std.get(EdgelessCRUDIdentifier);
-        models.forEach(model => crud.updateElement(model.id, { wordArt }));
-      },
-    });
-  },
-} as const satisfies ToolbarModuleConfig['actions'][number];
+      return renderMenu({
+        label: 'WordArt',
+        items: WORD_ART_LIST,
+        currentValue: current,
+        onPick: (wordArt: WordArtStyle) => {
+          const crud = ctx.std.get(EdgelessCRUDIdentifier);
+          models.forEach(model => crud.updateElement(model.id, { wordArt }));
+        },
+      });
+    },
+  } as const satisfies ToolbarModuleConfig['actions'][number];
+}
+
+const wordArtAction = createWordArtAction(TextElementModel, m => m.wordArt);
 
 export const textToolbarConfig = {
   actions: [

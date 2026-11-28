@@ -21,12 +21,14 @@ import {
   TextAlignSchema,
   type TextStyleProps,
 } from '../../consts/index';
+import type { WordArtStyle } from '../../elements/text/text';
 import { ColorSchema } from '../../themes/color';
 import { DefaultTheme } from '../../themes/default';
 
 type EdgelessTextProps = {
   hasMaxWidth: boolean;
   comments?: Record<string, boolean>;
+  wordArt?: WordArtStyle;
 } & Omit<TextStyleProps, 'fontSize'> &
   GfxCommonBlockProps;
 
@@ -56,6 +58,7 @@ export const EdgelessTextBlockSchema = defineBlockSchema({
     rotate: 0,
     hasMaxWidth: false,
     comments: undefined,
+    wordArt: 'none',
     ...EdgelessTextZodSchema.parse(undefined),
   }),
   metadata: {

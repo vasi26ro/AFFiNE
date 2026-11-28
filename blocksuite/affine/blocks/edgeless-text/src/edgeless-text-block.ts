@@ -44,6 +44,54 @@ export class EdgelessTextBlockComponent extends GfxBlockComponent<EdgelessTextBl
       text-align: var(--edgeless-text-text-align);
     }
 
+    /* WordArt: same six looks as the canvas text, done in CSS. */
+    .edgeless-text-block-container[data-word-art='sticker']
+      .affine-block-children-container {
+      -webkit-text-stroke: 0.28em #fff;
+      paint-order: stroke fill;
+      filter: drop-shadow(0 0.06em 0.08em rgba(0, 0, 0, 0.35));
+    }
+    .edgeless-text-block-container[data-word-art='comic']
+      .affine-block-children-container {
+      -webkit-text-stroke: 0.16em #1e1e1e;
+      paint-order: stroke fill;
+      text-shadow: 0.08em 0.08em 0 #1e1e1e;
+    }
+    .edgeless-text-block-container[data-word-art='3d']
+      .affine-block-children-container {
+      --wa-depth: color-mix(in srgb, var(--edgeless-text-color) 55%, #000);
+      text-shadow:
+        0.02em 0.02em 0 var(--wa-depth),
+        0.04em 0.04em 0 var(--wa-depth),
+        0.06em 0.06em 0 var(--wa-depth),
+        0.08em 0.08em 0 var(--wa-depth),
+        0.1em 0.1em 0 var(--wa-depth);
+    }
+    .edgeless-text-block-container[data-word-art='neon']
+      .affine-block-children-container {
+      -webkit-text-stroke: 0.025em rgba(255, 255, 255, 0.7);
+      text-shadow:
+        0 0 0.15em var(--edgeless-text-color),
+        0 0 0.45em var(--edgeless-text-color);
+    }
+    .edgeless-text-block-container[data-word-art='rainbow']
+      .affine-block-children-container {
+      background: linear-gradient(
+        90deg,
+        #ff3b3b,
+        #ff9f1a,
+        #ffd60a,
+        #34c759,
+        #0a84ff,
+        #bf5af2
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 0.04em #fff)
+        drop-shadow(0 0.04em 0.06em rgba(0, 0, 0, 0.3));
+    }
+
     .edgeless-text-block-container .locked-content a[href] {
       pointer-events: auto;
       cursor: pointer;
@@ -306,6 +354,7 @@ export class EdgelessTextBlockComponent extends GfxBlockComponent<EdgelessTextBl
       <div
         class="edgeless-text-block-container"
         data-max-width="${hasMaxWidth}"
+        data-word-art="${model.props.wordArt$.value ?? 'none'}"
         style=${styleMap(containerStyle)}
       >
         <div
