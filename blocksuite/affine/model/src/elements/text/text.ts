@@ -19,9 +19,20 @@ import {
 } from '../../consts/index';
 import { type Color, DefaultTheme } from '../../themes/index';
 
+export const WORD_ART_STYLES = [
+  'none',
+  'sticker',
+  'comic',
+  '3d',
+  'neon',
+  'rainbow',
+] as const;
+export type WordArtStyle = (typeof WORD_ART_STYLES)[number];
+
 export type TextElementProps = BaseElementProps & {
   text: Y.Text;
   hasMaxWidth?: boolean;
+  wordArt?: WordArtStyle;
 } & Omit<TextStyleProps, 'fontWeight' | 'fontStyle'> &
   Partial<Pick<TextStyleProps, 'fontWeight' | 'fontStyle'>>;
 
@@ -86,6 +97,9 @@ export class TextElementModel extends GfxPrimitiveElementModel<TextElementProps>
 
   @field()
   accessor textAlign: TextAlign = TextAlign.Center;
+
+  @field('none' as WordArtStyle)
+  accessor wordArt: WordArtStyle = 'none';
 
   @field()
   accessor xywh: SerializedXYWH = '[0,0,16,16]';

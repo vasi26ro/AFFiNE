@@ -12,6 +12,7 @@ import {
   isRTL,
   wrapTextDeltas,
 } from './utils.js';
+import { drawWordArt } from './word-art.js';
 
 export const text: ElementRenderer<TextElementModel> = (
   model,
@@ -71,10 +72,15 @@ export const text: ElementRenderer<TextElementModel> = (
       // 0.5 comes from v-line padding
       const offset =
         textAlign === 'center' ? 0 : textAlign === 'right' ? -0.5 : 0.5;
-      ctx.fillText(
+      drawWordArt(
+        ctx,
+        model.wordArt ?? 'none',
         str,
         horizontalOffset + beforeTextWidth + offset,
-        (lineIndex + 1) * lineHeightPx
+        (lineIndex + 1) * lineHeightPx,
+        fontSize,
+        color,
+        w
       );
 
       beforeTextWidth += getTextWidth(str, font);
@@ -92,3 +98,4 @@ export const TextElementRendererExtension = ElementRendererExtension(
 );
 
 export * from './utils';
+export * from './word-art';
